@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title') - Produktuen Kudeaketa</title>
     <style>
-        /* Moodle-ren antzeko estiloak */
         .moodle-style {
             font-family: Arial, sans-serif;
             margin: 0;

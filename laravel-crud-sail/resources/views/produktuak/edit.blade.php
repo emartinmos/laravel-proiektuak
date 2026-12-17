@@ -16,10 +16,9 @@
             <h1 style="margin: 0;"> Editatu: {{ $produktua->izena }}</h1>
         </div>
 
-        <!--  GARRANTZITSUA: $produktua->id parametro gisa -->
         <form action="{{ route('produktuak.update', $produktua->id) }}" method="POST">
             @csrf
-            @method('PUT') <!-- HTTP PUT metodoa -->
+            @method('PUT')
 
             <input type="text" name="izena" value="{{ old('izena', $produktua->izena) }}" required>
             <input type="number" name="prezioa" step="0.01" min="0" value="{{ old('prezioa', $produktua->prezioa) }}" required>

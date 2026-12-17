@@ -7,9 +7,6 @@ use Illuminate\Http\Request;
 
 class ProduktuaController extends Controller
 {
-    /**
-     * Produktu guztien zerrenda erakutsi
-     */
     public function index()
     {
         $produktuak = Produktua::all();
@@ -17,17 +14,11 @@ class ProduktuaController extends Controller
         return view('produktuak.index', compact('produktuak'));
     }
 
-    /**
-     * Produktu berri bat sortzeko formularioa erakutsi
-     */
     public function create()
     {
         return view('produktuak.create');
     }
 
-    /**
-     * Produktu berria gorde datu-basean
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -45,25 +36,16 @@ class ProduktuaController extends Controller
             ->with('success', 'Produktua ondo sortu da.');
     }
 
-    /**
-     * Produktu zehatz baten informazioa erakutsi
-     */
     public function show(Produktua $produktua)
     {
         return view('produktuak.show', compact('produktua'));
     }
 
-    /**
-     * Produktua editatzeko formularioa erakutsi
-     */
     public function edit(Produktua $produktua)
     {
         return view('produktuak.edit', compact('produktua'));
     }
 
-    /**
-     * Produktuaren eguneraketa gorde
-     */
     public function update(Request $request, Produktua $produktua)
     {
         $validated = $request->validate([
@@ -79,9 +61,6 @@ class ProduktuaController extends Controller
             ->with('success', 'Produktua ondo eguneratu da.');
     }
 
-    /**
-     * Produktua ezabatu
-     */
     public function destroy(Produktua $produktua)
     {
         $produktua->delete();

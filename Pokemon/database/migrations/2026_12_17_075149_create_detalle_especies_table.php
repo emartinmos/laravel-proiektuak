@@ -9,7 +9,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('detalle_especies', function (Blueprint $table) {
-            // Clave Foránea y Primaria para la relación 1:1
             $table->foreignId('id_pokemon')
                 ->primary()
                 ->constrained('pokemon', 'id_pokemon')

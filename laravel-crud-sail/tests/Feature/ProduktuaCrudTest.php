@@ -12,17 +12,14 @@ class ProduktuaCrudTest extends TestCase
 
     public function test_crud_flow_works(): void
     {
-        // Index
         $this->get(route('produktuak.index'))
             ->assertOk()
             ->assertSee('Produktuen Zerrenda');
 
-        // Create
         $this->get(route('produktuak.create'))
             ->assertOk()
             ->assertSee('Produktu Berria Sortu');
 
-        // Store
         $this->post(route('produktuak.store'), [
             'izena' => 'Teklatu Mekanikoa',
             'deskribapena' => 'RGB argiztapena',
@@ -35,17 +32,14 @@ class ProduktuaCrudTest extends TestCase
         $this->assertSame('Teklatu Mekanikoa', $produktua->izena);
         $this->assertTrue((bool) $produktua->aktibo);
 
-        // Show
         $this->get(route('produktuak.show', $produktua->id))
             ->assertOk()
             ->assertSee('Teklatu Mekanikoa');
 
-        // Edit
         $this->get(route('produktuak.edit', $produktua->id))
             ->assertOk()
             ->assertSee('Teklatu Mekanikoa');
 
-        // Update
         $this->put(route('produktuak.update', $produktua->id), [
             'izena' => 'Teklatu Pro',
             'prezioa' => '79.90',
@@ -58,7 +52,6 @@ class ProduktuaCrudTest extends TestCase
             'stock' => 8,
         ]);
 
-        // Destroy
         $this->delete(route('produktuak.destroy', $produktua->id))
             ->assertRedirect(route('produktuak.index'));
 

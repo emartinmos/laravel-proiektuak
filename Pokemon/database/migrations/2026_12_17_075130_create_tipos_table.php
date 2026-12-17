@@ -9,7 +9,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tipos', function (Blueprint $table) {
-            // id_tipo (PK)
             $table->id('id_tipo');
             $table->string('nombre_tipo', 50)->unique();
             $table->timestamps();
